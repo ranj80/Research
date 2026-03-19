@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State of the Art Client Portals for Managed Technology Services — 2025–2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1f2937;background:#f3f4f6;min-height:100vh;padding:24px 16px}
+.wrap{max-width:900px;margin:0 auto}
+.hdr{background:#1e3a5f;border-radius:14px;padding:28px 24px;margin-bottom:18px;color:#fff}
+.hdr-eyebrow{font-size:11px;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.hdr h1{font-size:22px;font-weight:600;line-height:1.35;margin-bottom:6px}
+.hdr p{font-size:13px;opacity:.75;line-height:1.5}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{background:rgba(255,255,255,.15);color:#fff;font-size:11px;padding:3px 10px;border-radius:20px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:5px;margin-bottom:18px}
+.tab{padding:7px 13px;border-radius:7px;border:none;cursor:pointer;font-size:12px;font-weight:500;background:transparent;color:#6b7280;transition:all .15s}
+.tab:hover{background:#f3f4f6}
+.tab.active{background:#1e3a5f;color:#fff}
+.section{margin-bottom:22px}
+.sec-title{font-size:15px;font-weight:600;border-bottom:1.5px solid #e5e7eb;padding-bottom:8px;margin-bottom:14px;color:#111}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:#eff6ff;border-radius:8px;padding:12px;text-align:center}
+.stat-n{font-size:22px;font-weight:700;color:#1e40af}
+.stat-l{font-size:11px;color:#374151;margin-top:3px;line-height:1.4}
+.analyst-card{border-left:3px solid #3b82f6;padding:11px 13px;background:#fff;border-top:1px solid #e5e7eb;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;border-radius:0 8px 8px 0;margin-bottom:8px}
+.src{font-size:11px;font-weight:600;color:#1e40af;margin-bottom:4px}
+.quote-card{background:#f9fafb;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #f3f4f6}
+.quote-text{font-size:13px;line-height:1.7;font-style:italic;color:#111;margin-bottom:6px}
+.quote-role{font-size:11px;color:#6b7280}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pain-card{border-top:3px solid #ef4444;padding:12px;background:#fff;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;border-radius:0 0 10px 10px}
+.gain-card{border-top:3px solid #10b981;padding:12px;background:#fff;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;border-radius:0 0 10px 10px}
+.col-hd{font-size:12px;font-weight:600;margin-bottom:8px}
+.row-item{font-size:12px;color:#4b5563;padding:4px 0;border-bottom:1px solid #f3f4f6;line-height:1.4}
+.platform-card{border-radius:12px;border:1px solid #e5e7eb;background:#fff;margin-bottom:10px;overflow:hidden}
+.plat-hdr{padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;user-select:none}
+.plat-hdr:hover{background:#f9fafb}
+.plat-name{font-size:14px;font-weight:600;color:#111}
+.plat-desc{font-size:12px;color:#6b7280;margin-top:2px}
+.plat-body{padding:4px 14px 14px;border-top:1px solid #f3f4f6}
+.tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;background:#dbeafe;color:#1e40af;display:inline-block;margin:3px 2px 0 0}
+.hi-item{font-size:12px;color:#4b5563;padding:5px 0;border-bottom:1px solid #f9fafb;display:flex;gap:7px;line-height:1.5}
+.check{color:#10b981;font-weight:700;flex-shrink:0}
+.chevron{font-size:12px;color:#9ca3af;flex-shrink:0;margin-top:2px}
+.outcome-card{border-radius:10px;border:1px solid #e5e7eb;background:#fff;margin-bottom:8px;overflow:hidden}
+.oc-hdr{padding:11px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.oc-hdr:hover{background:#f9fafb}
+.oc-title{font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.oc-desc{font-size:11px;color:#6b7280;font-weight:400;margin-left:4px}
+.oc-body{padding:4px 14px 12px;border-top:1px solid #f3f4f6}
+.metric-row{background:#f9fafb;border-radius:6px;padding:8px 10px;margin-top:7px}
+.metric-lbl{font-size:12px;font-weight:600;color:#111}
+.metric-ex{font-size:11px;color:#6b7280;margin-top:2px;font-style:italic}
+.layer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.layer-box{border-radius:8px;padding:12px}
+.layer-title{font-size:12px;font-weight:600;margin-bottom:4px}
+.layer-sub{font-size:11px;opacity:.7;margin-bottom:6px}
+.layer-eg{font-size:11px;line-height:1.5}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0}
+.comp-item{background:#f9fafb;border-radius:5px;padding:5px 8px;font-size:11px;color:#4b5563}
+.value-box{background:#f0fdf4;border-radius:7px;padding:10px 12px;margin-bottom:8px}
+.vb-hd{font-size:11px;font-weight:600;color:#166534;margin-bottom:5px}
+.vb-item{font-size:11px;color:#15803d;margin-bottom:2px}
+.note-box{background:#eff6ff;border-radius:7px;padding:10px 12px}
+.nb-hd{font-size:11px;font-weight:600;color:#1e40af;margin-bottom:4px}
+.nb-text{font-size:11px;color:#1d4ed8;line-height:1.5}
+.maturity-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.maturity-box{border-radius:8px;padding:12px;background:#fff;border:1px solid #e5e7eb}
+.mat-hd{font-size:12px;font-weight:600;margin-bottom:8px}
+.mat-item{font-size:11px;padding:3px 0;border-bottom:1px solid #f3f4f6;display:flex;gap:6px;line-height:1.4;color:#374151}
+.benchmark-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f3f4f6;font-size:12px}
+.bench-label{color:#6b7280}
+.bench-avg{color:#6b7280;min-width:130px;text-align:right;padding-right:20px}
+.bench-target{color:#059669;font-weight:600;min-width:130px;text-align:right}
+.pf-item{font-size:12px;color:#4b5563;padding:5px 0;border-bottom:1px solid #f9fafb;display:flex;gap:7px;line-height:1.4}
+.arr{color:#6366f1;flex-shrink:0}
+.tip-box{background:#fffbeb;border-left:3px solid #f59e0b;padding:10px 12px;margin-top:12px;border-top:1px solid #fde68a;border-right:1px solid #fde68a;border-bottom:1px solid #fde68a;border-radius:0 8px 8px 0}
+.tip-hd{font-size:11px;font-weight:600;color:#92400e;margin-bottom:4px}
+.tip-text{font-size:11px;color:#78350f;line-height:1.5}
+.bp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bp-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px}
+.bp-title{font-size:13px;font-weight:600;color:#111;margin-bottom:4px}
+.bp-desc{font-size:12px;color:#6b7280;line-height:1.5}
+.emerge-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px;margin-bottom:8px}
+.emerge-title{font-size:13px;font-weight:600;color:#111;margin-bottom:4px}
+.emerge-desc{font-size:12px;color:#6b7280;line-height:1.5}
+table{border-collapse:collapse;width:100%}
+th{background:#1e3a5f;color:#fff;padding:9px 10px;text-align:left;font-size:12px;font-weight:500}
+td{padding:7px 10px;font-size:12px;border-bottom:1px solid #f3f4f6}
+tr:nth-child(even) td{background:#f9fafb}
+.footer{margin-top:24px;padding-top:12px;border-top:1px solid #e5e7eb;font-size:11px;color:#9ca3af;line-height:1.6}
+.pane{display:none}
+.pane.active{display:block}
+@media(max-width:600px){
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .two-col,.maturity-grid,.layer-grid,.comp-grid,.bp-grid{grid-template-columns:1fr}
+  .tabs{gap:3px}
+  .tab{padding:6px 9px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <div class="hdr-eyebrow">Research Report · 2025–2026</div>
+  <h1>State of the Art Client Portals<br>for Managed Technology Services</h1>
+  <p>Support · Datacenter · Network · Security · Monitoring · End User · Cloud<br>Based on client feedback, Gartner, Forrester, IDC &amp; ENISA research</p>
+  <div class="pills">
+    <span class="pill">Gartner</span><span class="pill">Forrester</span><span class="pill">IDC</span><span class="pill">ENISA 2025</span><span class="pill">Client Reviews</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="show('overview',this)">Overview</button>
+  <button class="tab" onclick="show('portals',this)">Portal Platforms</button>
+  <button class="tab" onclick="show('outcomes',this)">Outcomes Framework</button>
+  <button class="tab" onclick="show('domains',this)">Service Domains</button>
+  <button class="tab" onclick="show('benchmarks',this)">Benchmarks</button>
+</div>
+
+<!-- OVERVIEW -->
+<div id="overview" class="pane active">
+
+<div class="section">
+  <div class="sec-title">Executive summary</div>
+  <div class="stat-grid">
+    <div class="stat"><div class="stat-n">88%</div><div class="stat-l">Clients expect a self-service portal</div></div>
+    <div class="stat"><div class="stat-n">81%</div><div class="stat-l">Prefer resolving issues themselves</div></div>
+    <div class="stat"><div class="stat-n">+30%</div><div class="stat-l">Retention with AI portals (Forrester)</div></div>
+    <div class="stat"><div class="stat-n">+5%</div><div class="stat-l">Retention = +25–95% profit</div></div>
+  </div>
+  <div class="card" style="font-size:13px;line-height:1.8;color:#4b5563">The managed services market reached <strong style="color:#111">$330–441 billion in 2025</strong>, growing toward $1 trillion by 2033. The client portal has become the single biggest differentiator — no longer a ticketing window, but the primary interface through which clients perceive and measure the value of their MSP relationship.</div>
+</div>
+
+<div class="section">
+  <div class="sec-title">What analysts are saying</div>
+  <div class="analyst-card"><div class="src">Forrester</div><div style="font-size:12px;color:#4b5563;line-height:1.6">MSPs integrating AI-based automation and analytics have increased client retention by nearly 30%. Clients don't just want services — they want foresight and continuous value.</div></div>
+  <div class="analyst-card"><div class="src">Gartner</div><div style="font-size:12px;color:#4b5563;line-height:1.6">Over 50% of customer service journeys start on third-party platforms. SIAM-specific performance dashboards and continual service improvement programs are now table stakes for enterprise MSP buyers.</div></div>
+  <div class="analyst-card"><div class="src">IDC</div><div style="font-size:12px;color:#4b5563;line-height:1.6">Global AI spending surpassed $500B in 2025, yet most MSPs have not capitalized on AI-driven portal capabilities. Those who do are positioning as Managed Intelligence Providers.</div></div>
+  <div class="analyst-card"><div class="src">ENISA 2025</div><div style="font-size:12px;color:#4b5563;line-height:1.6">Primary client demand is cybersecurity monitoring and incident response. The baseline expectation now includes 24/7 SOC, AI-driven detection, and high-fidelity reporting for CISOs and boards.</div></div>
+</div>
+
+<div class="section">
+  <div class="sec-title">What clients actually say</div>
+  <div class="quote-card"><div class="quote-text">"It took us a decade to build a strategic group of MSPs. We kept suffering from over-promise by sales teams and under-deliver post-sale."</div><div class="quote-role">— CIO, Enterprise Client · Gartner Peer Community</div></div>
+  <div class="quote-card"><div class="quote-text">"The old QBR — focused on showing tickets completed or viruses blocked — is out the door. Clients can see those reports on our portal. Instead, we get clients to tell us about business outcomes they want to accomplish."</div><div class="quote-role">— Brian Weiss, CEO ITECH Solutions · ChannelPro</div></div>
+  <div class="quote-card"><div class="quote-text">"Client calls have been cut down by about 40% — tickets are entered consistently and clients can see their project timelines without calling us."</div><div class="quote-role">— MSP Operations Manager · Capterra Review</div></div>
+  <div class="two-col" style="margin-top:12px">
+    <div class="pain-card">
+      <div class="col-hd" style="color:#dc2626">Current frustrations</div>
+      <div class="row-item">Tickets only — no business outcomes visible</div>
+      <div class="row-item">Disjointed tools with no unified view</div>
+      <div class="row-item">Always reactive, never proactive</div>
+      <div class="row-item">Black box — no MSP transparency</div>
+      <div class="row-item">PDFs emailed the day before QBR</div>
+    </div>
+    <div class="gain-card">
+      <div class="col-hd" style="color:#059669">What clients want</div>
+      <div class="row-item">Single pane across all service towers</div>
+      <div class="row-item">Real-time performance and spend data</div>
+      <div class="row-item">Proactive alerts before business impact</div>
+      <div class="row-item">Glass-box SOC transparency</div>
+      <div class="row-item">Portal IS the QBR, not prep for it</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /overview -->
+
+<!-- PORTAL PLATFORMS -->
+<div id="portals" class="pane">
+<div class="section">
+  <div class="sec-title">Leading MSP portal platforms (2025)</div>
+  <div id="plat-list"></div>
+  <div class="maturity-grid" style="margin-top:16px">
+    <div class="maturity-box" style="border-top:3px solid #ef4444">
+      <div class="mat-hd" style="color:#dc2626">Laggard portal</div>
+      <div class="mat-item"><span style="color:#ef4444">✗</span>Tickets + invoice view only</div>
+      <div class="mat-item"><span style="color:#ef4444">✗</span>Static PDFs emailed monthly</div>
+      <div class="mat-item"><span style="color:#ef4444">✗</span>Generic — identical to competitors</div>
+      <div class="mat-item"><span style="color:#ef4444">✗</span>No PSA/RMM live integration</div>
+      <div class="mat-item"><span style="color:#ef4444">✗</span>Client must call for real answers</div>
+    </div>
+    <div class="maturity-box" style="border-top:3px solid #10b981">
+      <div class="mat-hd" style="color:#059669">Leader portal</div>
+      <div class="mat-item"><span style="color:#10b981">✓</span>Unified pane across all towers</div>
+      <div class="mat-item"><span style="color:#10b981">✓</span>Live operational + financial data</div>
+      <div class="mat-item"><span style="color:#10b981">✓</span>AI-powered predictive insights</div>
+      <div class="mat-item"><span style="color:#10b981">✓</span>Role-based views by persona</div>
+      <div class="mat-item"><span style="color:#10b981">✓</span>Glass-box SOC access</div>
+    </div>
+  </div>
+</div>
+</div><!-- /portals -->
+
+<!-- OUTCOMES FRAMEWORK -->
+<div id="outcomes" class="pane">
+
+<div class="section">
+  <div class="sec-title">The 3-layer outcome model</div>
+  <div class="layer-grid">
+    <div class="layer-box" style="background:#fef3c7;border:1px solid #f59e0b">
+      <div class="layer-title" style="color:#92400e">Layer 1: Activity</div>
+      <div class="layer-sub" style="color:#78350f">What we did</div>
+      <div class="layer-eg" style="color:#92400e">Tickets closed, alerts reviewed, patches applied</div>
+    </div>
+    <div class="layer-box" style="background:#dbeafe;border:1px solid #3b82f6">
+      <div class="layer-title" style="color:#1e3a5f">Layer 2: Performance</div>
+      <div class="layer-sub" style="color:#1e40af">How well we did it</div>
+      <div class="layer-eg" style="color:#1e3a5f">SLA adherence, MTTR, first-call resolution</div>
+    </div>
+    <div class="layer-box" style="background:#d1fae5;border:1px solid #10b981">
+      <div class="layer-title" style="color:#064e3b">Layer 3: Outcomes</div>
+      <div class="layer-sub" style="color:#065f46">Business value delivered</div>
+      <div class="layer-eg" style="color:#064e3b">Downtime saved, breach cost avoided, productivity gained</div>
+    </div>
+  </div>
+  <div class="tip-box">
+    <div class="tip-hd">The imperative</div>
+    <div class="tip-text">Portals must front-and-center Layer 3. Layer 2 is supporting evidence. Layer 1 is available but not the headline. "MSPs who master this distinction command premium pricing and attract higher-quality clients." — Todyl, State of MSP Security Maturity 2025</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Universal outcome buckets — click to expand</div>
+  <div id="outcome-list"></div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Portfolio-specific outcomes by domain</div>
+  <div id="portfolio-list"></div>
+</div>
+
+<div class="section">
+  <div class="sec-title">How to display outcomes — best practices</div>
+  <div class="bp-grid">
+    <div class="bp-card"><div class="bp-title">Use scorecards, not spreadsheets</div><div class="bp-desc">ScalePad research found gamified scorecard views drive engagement — clients "want to make it better" when they see scores.</div></div>
+    <div class="bp-card"><div class="bp-title">Lead with the "so what"</div><div class="bp-desc">Don't say "99.97% uptime" — say "Your team lost 0 hours to IT outages this month." Translate every metric.</div></div>
+    <div class="bp-card"><div class="bp-title">Show trends, not snapshots</div><div class="bp-desc">A single number means little. 12-month trending builds the case for renewal and service expansion.</div></div>
+    <div class="bp-card"><div class="bp-title">Layer by audience</div><div class="bp-desc">CIO sees business outcomes. IT Manager sees performance. End user sees self-service. Same data, three views.</div></div>
+    <div class="bp-card"><div class="bp-title">Quantify cost avoidance</div><div class="bp-desc">Use IBM breach benchmarks and Gartner downtime estimates to put $ values on services. Make the invisible visible.</div></div>
+    <div class="bp-card"><div class="bp-title">Make the portal the QBR</div><div class="bp-desc">Live, always-on data that clients can access anytime. The meeting becomes strategy, not status reporting.</div></div>
+  </div>
+</div>
+
+</div><!-- /outcomes -->
+
+<!-- SERVICE DOMAINS -->
+<div id="domains" class="pane">
+<div class="section">
+  <div class="sec-title">Service domain portal requirements — click to expand</div>
+  <div id="domain-list"></div>
+</div>
+</div>
+
+<!-- BENCHMARKS -->
+<div id="benchmarks" class="pane">
+
+<div class="section">
+  <div class="sec-title">Portal performance benchmarks</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;padding-bottom:7px;margin-bottom:2px;border-bottom:2px solid #e5e7eb">
+      <span style="font-size:11px;font-weight:600;color:#6b7280">Metric</span>
+      <div style="display:flex"><span style="font-size:11px;font-weight:600;color:#6b7280;min-width:130px;text-align:right;padding-right:20px">Industry avg</span><span style="font-size:11px;font-weight:600;color:#059669;min-width:130px;text-align:right">Leader target</span></div>
+    </div>
+    <div id="bench-rows"></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Emerging capabilities</div>
+  <div id="emerging-list"></div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Platform comparison</div>
+  <div style="overflow-x:auto">
+    <table>
+      <thead><tr>
+        <th>Platform</th><th>Best for</th><th>PSA/RMM</th><th>AI</th><th>Security</th><th>vCIO/QBR</th>
+      </tr></thead>
+      <tbody id="plat-table"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="footer">
+  Sources: Gartner (Peer Insights, MNS Magic Quadrant, SIAM MQ, Consult the Board), Forrester, IDC, ENISA 2025, Grand View Research, Fortune Business Insights, FutureMarket Insights, Todyl State of MSP Security Maturity 2025, CloudRadial (Capterra/G2/GetApp), DeskDirector (SoftwareAdvice), FrictionlessIT MSP Analysis, NinjaOne, ScalePad, ChannelPro, Huntress, Total Assure SOC Research 2025–2026.
+</div>
+
+</div><!-- /benchmarks -->
+
+</div><!-- /wrap -->
+
+<script>
+var platforms=[
+  {name:"CloudRadial",desc:"Unified Client Portal + CSA Platform purpose-built for MSPs",tags:["PSA/RMM Integrated","Service Catalog","vCIO Planner"],hi:["Dynamic ticket intake forms with auto-routing — reduces dispatcher workload 40%","Real-time M365 license, tenant health, and adoption reporting surfaced in client view","Integrated LMS with 40+ Bigger Brains courses for security awareness training","CSAT embedded natively into ticket workflows — not bolted on after the fact","Warranty reporting pulling directly from Dell/Lenovo with lifecycle alerts","White-labeled with custom domain — fully branded client experience"]},
+  {name:"DeskDirector",desc:"MSP portal with Power Automate integration and rich form engine",tags:["ConnectWise","Autotask","Approval Workflows"],hi:["Dynamic form engine with conditional logic — only relevant fields per issue type","Deep Power Automate integration enabling complex, no-code automation workflows","Live chat integration with technician routing and availability display","SOPs embedded directly into tickets — technicians follow guided procedures","Multi-portal configurations by client or service line"]},
+  {name:"NinjaOne",desc:"Integrated RMM + client portal with strong onboarding automation",tags:["RMM Native","Endpoint Mgmt","Automation"],hi:["Live device inventory with health scores, patch status, and warranty data in one view","Automated onboarding reduces new client setup time by 30–40% via AI-powered intake","Clients get self-service views of their own device fleet — no portal triage needed","Real-time patch compliance with drill-down by device, OS, or severity","Mobile-first experience for end users and technicians"]},
+  {name:"Huntress",desc:"Security-specific portal with glass-box SOC transparency",tags:["SOC Visibility","SIEM","MDR"],hi:["'Glass box' access — clients see exactly what SOC analysts see in real time","Every confirmed incident gets a plain-language report with business impact and remediation","Sub-1% false positive rate displayed — proves quality of SOC operations","Managed SIEM with one-click audit-ready evidence export for SOC2/HIPAA/PCI","Co-managed mode: client IT team collaborates with SOC analysts on the same tickets"]},
+  {name:"FITware",desc:"Outcome-focused portal integrating PSA + RMM + financial data",tags:["Business Outcomes","Live Data","QBR Ready"],hi:["Integrates directly with PSA, RMM, and financial systems — no disconnected layer","Surfaces CX scores, technician efficiency, hours by work type, and profitability","Recommended project backlog with business-impact prioritization","Custom dashboards for multi-location and co-managed clients","Portal IS the QBR — live, interactive data replaces static review decks"]},
+  {name:"Moxo",desc:"AI-orchestrated portal for complex multi-stakeholder engagements",tags:["AI Orchestration","Multi-stakeholder","Workflow"],hi:["AI Orchestrator reviews documents, sends reminders, routes requests automatically","Role-based views: CFO sees budget workflows; IT manager sees ops; end users see support","BNP Paribas cut onboarding time 50% using personalized stakeholder journeys","Automated approval workflows eliminate email chains for change management","Full white-label with custom domain and branded mobile app"]}
+];
+
+var outcomes=[
+  {icon:"↑",title:"Availability & reliability",color:"#10b981",desc:"Prove uptime, resilience and continuity.",metrics:[{l:"Uptime delivered vs. SLA",e:"99.97% vs 99.9% contracted"},{l:"Incidents prevented (predictive)",e:"14 potential outages avoided this quarter"},{l:"Mean Time to Restore (MTTR)",e:"Avg. 23 min vs. industry 4.5 hrs"},{l:"Backup success rate",e:"100% RPO met across 847 jobs"},{l:"DR test results",e:"RTO achieved in 38 min vs. 2-hr target"}]},
+  {icon:"■",title:"Security & risk reduction",color:"#ef4444",desc:"Shift from vanity metrics to genuine risk posture improvement.",metrics:[{l:"Security posture score change",e:"Risk score improved 34% since engagement"},{l:"Threats contained before impact",e:"7 confirmed threats stopped this month"},{l:"Patch compliance rate",e:"98.2% endpoints patched within SLA"},{l:"Phishing click rate trend",e:"18% to 4% after training program"},{l:"Mean Time to Detect (MTTD)",e:"12 min avg vs. 197-day industry benchmark"},{l:"Compliance score by framework",e:"PCI-DSS 94%, HIPAA 99%, SOC2 88%"}]},
+  {icon:"⚡",title:"Productivity & employee experience",color:"#f59e0b",desc:"Connect IT performance to employee output.",metrics:[{l:"Downtime hours avoided per user",e:"Saved avg. 2.1 hrs/user/month"},{l:"Ticket resolution speed",e:"Avg. 1.4 hrs vs. 6-hr SLA — 78% within 1 hr"},{l:"Self-service deflection rate",e:"38% resolved without technician"},{l:"First-call resolution rate",e:"82% — up from 61% at contract start"},{l:"Onboarding/offboarding time",e:"New user provisioning: 4 hrs to 22 min"}]},
+  {icon:"$",title:"Financial & cost optimization",color:"#6366f1",desc:"Make IT spend visible and defensible.",metrics:[{l:"Cloud spend vs. budget",e:"$142K spent vs $155K budget — 8.4% under"},{l:"Cost avoidance from proactive work",e:"$280K breach cost averted (IBM benchmark)"},{l:"License optimization savings",e:"43 unused M365 seats — $18K/yr saved"},{l:"Hardware refresh ROI",e:"Device refresh reduced tickets 31%, saving $62K"},{l:"Cost per ticket trending down",e:"$46 to $29 over 12 months — 37% reduction"}]},
+  {icon:"✓",title:"Compliance & audit readiness",color:"#8b5cf6",desc:"Continuous evidence of regulatory posture.",metrics:[{l:"Compliance framework coverage",e:"SOC2 Type II: 96% control effectiveness"},{l:"Audit evidence packages",e:"One-click export of 90-day log retention proof"},{l:"Policy violation trends",e:"Violations down 74% since automation deployed"},{l:"Training completion rates",e:"Security awareness: 98% staff certified"},{l:"Critical CVE remediation",e:"100% critical CVEs patched within 48 hrs"}]},
+  {icon:"◆",title:"Strategic alignment & roadmap",color:"#0ea5e9",desc:"Position the MSP as a vCIO partner, not a vendor.",metrics:[{l:"Technology maturity score",e:"Infrastructure maturity: 3.2 to 4.1 / 5.0 in 12 months"},{l:"Roadmap milestone completion",e:"8/10 Q3 milestones delivered on time"},{l:"Recommended project backlog",e:"3 prioritized projects, $320K impact potential"},{l:"End-of-life asset tracker",e:"12 assets reaching EOL in 90 days — plan attached"},{l:"Vendor consolidation savings",e:"4 tools removed — $41K/yr saved"}]},
+  {icon:"★",title:"Client experience & satisfaction",color:"#ec4899",desc:"Real feedback loops embedded in every touchpoint.",metrics:[{l:"CSAT score by team/location",e:"Overall 4.7/5 — Finance team: 4.9/5"},{l:"Net Promoter Score (NPS)",e:"NPS: +67 vs industry avg +32"},{l:"Portal adoption rate",e:"74% of employees use portal monthly"},{l:"QBR scorecard progress",e:"6/7 agreed goals on track"},{l:"Technician ratings",e:"Top 5 technicians: avg 4.8/5 across 1,240 tickets"}]}
+];
+
+var portfolioItems=[
+  {domain:"Support services",color:"#3b82f6",items:["Resolution time by category (hardware, software, access, network)","Volume trends — tickets per user per month","Repeat incident rate (problem management effectiveness)","SLA met/breached by priority level","Knowledge base deflection: articles viewed vs. tickets created"]},
+  {domain:"Datacenter services",color:"#6366f1",items:["Server/storage uptime with drill-down to individual assets","Backup job success rate + last successful restore test date","Capacity utilization trending with forecast to 80% threshold","Power Usage Effectiveness (PUE) for co-location clients","Mean time between failures (MTBF) by asset class"]},
+  {domain:"Network services",color:"#0ea5e9",items:["WAN uptime by site + latency/jitter trending","Bandwidth utilization — peak vs. average by location","SD-WAN failover events and time to recover","Network change success rate vs. rollback rate","Application performance scores (VoIP MOS, video quality)"]},
+  {domain:"Security services",color:"#ef4444",items:["Threats blocked vs. threats requiring human response","Identity risk: MFA adoption, privileged access review status","Vulnerability age distribution — how old are open CVEs?","Phishing simulation results over time (per department)","Incident response timeline: detection to containment to remediation"]},
+  {domain:"Monitoring services",color:"#10b981",items:["Alert noise ratio: total alerts vs. actionable incidents","Proactive vs. reactive event ratio (target: >70% proactive)","AIOps savings: hours of manual monitoring replaced","Predicted vs. actual incidents (forecasting accuracy)","Time saved per month vs. traditional monitoring approach"]},
+  {domain:"End user services",color:"#f59e0b",items:["Device health score by department/location","Onboarding completion time (target: same business day)","Software license utilization vs. seats purchased","Security awareness training pass rate by role","Employee self-service adoption by issue category"]},
+  {domain:"Cloud services",color:"#8b5cf6",items:["Spend by service/team/project vs. budget allocation","Reserved instance coverage % and idle resource identification","Cloud security posture score (misconfiguration rate trend)","Multi-cloud cost comparison (workload placement optimization)","FinOps maturity score (from ad hoc to optimized)"]}
+];
+
+var domains=[
+  {title:"Support services",color:"#3b82f6",comps:["Smart ticket intake — dynamic forms","Real-time ticket status + SLA countdown","Manager approval workflows","Live chat / AI chatbot triage","CSAT embedded in ticket resolution","Escalation path visibility","Technician efficiency metrics","Knowledge base deflection analytics"],value:["30–40% reduction in inbound calls","Self-service for Tier-0 issues","Consistent, auditable interactions","Transparency that reduces escalations"],note:"Gartner: Best portals blend automation with easy escalation to humans — not one or the other."},
+  {title:"Datacenter services",color:"#6366f1",comps:["Infrastructure health dashboard","Asset inventory + lifecycle view","Change & maintenance calendar","Capacity planning reports","Power/environmental monitoring","Backup & DR status console","Post-incident root cause reports","Hybrid/multi-cloud unified view"],value:["Eliminates 'is it up?' phone calls","Proactive lifecycle vs. emergency spend","Audit-ready compliance documentation","Cost optimization through capacity visibility"],note:"Managed datacenter segment led the market at 15%+ share in 2025. Hybrid/multi-cloud requires a unified view — portals showing only one environment are no longer sufficient."},
+  {title:"Network services",color:"#0ea5e9",comps:["Network performance (latency/loss)","NOC status feed + MTTR tracking","SD-WAN/SASE visibility","Circuit & connectivity inventory","Network topology maps","Wireless analytics","Change management audit log","Uptime SLA by site"],value:["Near-zero 'is the network down?' calls","Business-impactable insights, not raw stats","Compliance evidence for uptime commitments","Multi-site performance variance visibility"],note:"Gartner MNS Magic Quadrant: By 2027, 60% of SD-WAN will bundle SASE — portals must show integrated network + security posture."},
+  {title:"Security services (MSSP/SOC)",color:"#ef4444",comps:["Security posture score + risk trending","Threat intelligence feed","SOC incident console with analyst notes","Alert-to-incident funnel","Vulnerability assessment (CVSS)","Compliance dashboards (PCI/HIPAA/SOC2)","Threat hunt reports","Glass-box SIEM/SOAR access"],value:["From 'black box' to transparent partnership","CISOs can show board program maturity","Audit-ready evidence packages on demand","Faster MTTD and MTTR with co-visibility"],note:"ENISA 2025: Primary client demand is cybersecurity monitoring and incident response. Huntress achieves sub-1% false positive rate through continuous tuning — this metric should be prominently displayed."},
+  {title:"Monitoring services (AIOps)",color:"#10b981",comps:["Unified observability dashboard","AIOps anomaly feed with impact scoring","Alert noise reduction reports","SLA/uptime vs. contracted levels","Predictive maintenance insights","Event correlation by root cause","Custom threshold management","Automated monthly health reports"],value:["Proactive resolution before business impact","Quantifiable proof monitoring works","Reduction in 'surprise' outages","Trust built through early intervention"],note:"IDC and Gartner flag AIOps as a key enabler. The 'alert noise ratio' — total alerts vs. actionable incidents — is a key differentiator that should be prominently displayed."},
+  {title:"End user services (Device/Workplace)",color:"#f59e0b",comps:["Employee self-service hub","Device health dashboard by dept","License & software inventory","Onboarding/offboarding workflow tracker","Warranty & lifecycle alerts","One-click remote support access","Security awareness LMS","CSAT by team and location"],value:["Hours saved on manual provisioning","Reduction in repeat tickets","Proactive device hygiene management","Compliance evidence for endpoint posture"],note:"NinjaOne: AI-powered intake reduces onboarding time 30–40%. CloudRadial users report clients independently manage M365 seat counts — reducing finance team overhead significantly."},
+  {title:"Cloud services (FinOps/Multi-Cloud)",color:"#8b5cf6",comps:["Cloud cost by service/team/project","RI/savings plan tracker","Multi-cloud inventory (AWS/Azure/GCP)","Workload migration milestone tracker","Cloud security posture (CSPM)","Container/Kubernetes health","Cost governance threshold alerts","Optimization recommendations"],value:["Elimination of cloud bill shock","FinOps culture in service delivery","Compliance management without in-house expertise","MSP positioned as cloud vCIO partner"],note:"By Q2 2025, 54%+ of cloud managed service contracts include active cost governance tools. Clients favor providers with proprietary automation IP — reducing manual ticket volume 27% YoY."}
+];
+
+var benchmarks=[
+  {m:"Portal adoption rate",a:"20–40%",t:">70%"},
+  {m:"Ticket deflection via self-service",a:"15–20%",t:">35%"},
+  {m:"Inbound call reduction",a:"15–25%",t:">40%"},
+  {m:"CSAT score",a:"7.5–8.5 / 10",t:">9.0"},
+  {m:"Client churn reduction",a:"Baseline",t:"-30% with mature portal"},
+  {m:"Onboarding time reduction",a:"Baseline",t:"30–40% via automation"},
+  {m:"QBR prep time",a:"3–5 hours manual",t:"<30 min automated"}
+];
+
+var emerging=[
+  {cap:"Agentic AI / AI Orchestrator",desc:"AI reviews documents, identifies gaps, sends reminders, and routes requests autonomously. Moxo Orchestrator is a current leader."},
+  {cap:"Predictive SLA breach alerts",desc:"AI identifies SLA risk 48 hours before breach — enabling proactive intervention rather than post-breach remediation."},
+  {cap:"Natural language querying",desc:"Clients ask 'Show me all P1 incidents last 30 days related to network' in plain English, without running reports."},
+  {cap:"Carbon & ESG reporting",desc:"Cloud/datacenter energy consumption tracking for sustainability compliance and carbon-aware workload scheduling."},
+  {cap:"Co-managed mode",desc:"Client IT team and MSP team collaborate on the same tickets and dashboards simultaneously — no information asymmetry."},
+  {cap:"AI insights as monetizable add-on",desc:"Branded 'AI Insights Portal' offered as a premium subscription on top of base services."}
+];
+
+var platTable=[
+  ["CloudRadial","Mid-market MSPs","★★★★★","★★★★","★★★","★★★★★"],
+  ["DeskDirector","ConnectWise/Autotask MSPs","★★★★★","★★★★","★★★","★★★"],
+  ["NinjaOne","RMM-first MSPs","★★★★","★★★★","★★★","★★★"],
+  ["FITware","Outcome-focused MSPs","★★★★★","★★★★","★★★","★★★★★"],
+  ["Huntress","Security/MSSP focus","★★★","★★★★★","★★★★★","★★★"],
+  ["Moxo","Enterprise multi-stakeholder","★★★","★★★★★","★★★","★★★★"]
+];
+
+var openPlat=-1,openOC=-1,openPF=-1,openDom=-1;
+
+function renderPlatforms(){
+  var h="";
+  platforms.forEach(function(p,i){
+    var o=openPlat===i;
+    h+='<div class="platform-card"><div class="plat-hdr" onclick="tp('+i+')"><div style="flex:1"><div class="plat-name">'+p.name+'</div><div class="plat-desc">'+p.desc+'</div><div style="margin-top:5px">'+p.tags.map(function(t){return'<span class="tag">'+t+'</span>'}).join('')+'</div></div><span class="chevron">'+(o?"▲":"▼")+'</span></div>';
+    if(o){h+='<div class="plat-body">'+p.hi.map(function(x){return'<div class="hi-item"><span class="check">✓</span>'+x+'</div>'}).join('')+'</div>';}
+    h+='</div>';
+  });
+  document.getElementById("plat-list").innerHTML=h;
+}
+
+function renderOutcomes(){
+  var h="";
+  outcomes.forEach(function(o,i){
+    var op=openOC===i;
+    h+='<div class="outcome-card"><div class="oc-hdr" onclick="to('+i+')"><div class="oc-title"><span style="font-size:15px;color:'+o.color+'">'+o.icon+'</span><strong>'+o.title+'</strong><span class="oc-desc">'+o.desc+'</span></div><span class="chevron">'+(op?"▲":"▼")+'</span></div>';
+    if(op){h+='<div class="oc-body">'+o.metrics.map(function(m){return'<div class="metric-row"><div class="metric-lbl">'+m.l+'</div><div class="metric-ex">'+m.e+'</div></div>'}).join('')+'</div>';}
+    h+='</div>';
+  });
+  document.getElementById("outcome-list").innerHTML=h;
+}
+
+function renderPortfolio(){
+  var h="";
+  portfolioItems.forEach(function(p,i){
+    var op=openPF===i;
+    h+='<div class="outcome-card"><div class="oc-hdr" onclick="tpf('+i+')"><div class="oc-title"><span style="font-size:13px;color:'+p.color+'">&#9632;</span><strong>'+p.domain+'</strong></div><span class="chevron">'+(op?"▲":"▼")+'</span></div>';
+    if(op){h+='<div class="oc-body">'+p.items.map(function(x){return'<div class="pf-item"><span class="arr">→</span>'+x+'</div>'}).join('')+'</div>';}
+    h+='</div>';
+  });
+  document.getElementById("portfolio-list").innerHTML=h;
+}
+
+function renderDomains(){
+  var h="";
+  domains.forEach(function(d,i){
+    var op=openDom===i;
+    h+='<div class="domain-card"><div class="oc-hdr" onclick="td('+i+')"><div class="oc-title"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+d.color+';flex-shrink:0"></span><strong>'+d.title+'</strong></div><span class="chevron">'+(op?"▲":"▼")+'</span></div>';
+    if(op){h+='<div class="oc-body"><div class="comp-grid">'+d.comps.map(function(c){return'<div class="comp-item">'+c+'</div>'}).join('')+'</div><div class="value-box"><div class="vb-hd">Client value delivered</div>'+d.value.map(function(v){return'<div class="vb-item">→ '+v+'</div>'}).join('')+'</div><div class="note-box"><div class="nb-hd">Analyst insight</div><div class="nb-text">'+d.note+'</div></div></div>';}
+    h+='</div>';
+  });
+  document.getElementById("domain-list").innerHTML=h;
+}
+
+function renderBenchmarks(){
+  var h="";
+  benchmarks.forEach(function(b){
+    h+='<div class="benchmark-row"><span class="bench-label">'+b.m+'</span><div style="display:flex"><span class="bench-avg">'+b.a+'</span><span class="bench-target">'+b.t+'</span></div></div>';
+  });
+  document.getElementById("bench-rows").innerHTML=h;
+}
+
+function renderEmerging(){
+  var h="";
+  emerging.forEach(function(e){
+    h+='<div class="emerge-card"><div class="emerge-title">'+e.cap+'</div><div class="emerge-desc">'+e.desc+'</div></div>';
+  });
+  document.getElementById("emerging-list").innerHTML=h;
+}
+
+function renderPlatTable(){
+  var h="";
+  platTable.forEach(function(r,i){
+    h+='<tr>';
+    h+='<td style="font-weight:600;color:#1e40af">'+r[0]+'</td>';
+    h+='<td style="color:#4b5563">'+r[1]+'</td>';
+    for(var j=2;j<6;j++){h+='<td style="text-align:center">'+r[j]+'</td>';}
+    h+='</tr>';
+  });
+  document.getElementById("plat-table").innerHTML=h;
+}
+
+function tp(i){openPlat=openPlat===i?-1:i;renderPlatforms();}
+function to(i){openOC=openOC===i?-1:i;renderOutcomes();}
+function tpf(i){openPF=openPF===i?-1:i;renderPortfolio();}
+function td(i){openDom=openDom===i?-1:i;renderDomains();}
+
+function show(id,el){
+  document.querySelectorAll(".pane").forEach(function(p){p.classList.remove("active");});
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("active");});
+  el.classList.add("active");
+}
+
+renderPlatforms();renderOutcomes();renderPortfolio();renderDomains();renderBenchmarks();renderEmerging();renderPlatTable();
+</script>
+</body>
+</html>
